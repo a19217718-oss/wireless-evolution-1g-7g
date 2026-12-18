@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Up the Spectrum: Wireless Communication from 1G to 7G</title>
+  <meta name="description" content="An interactive history of mobile networks from 1G to 7G: timeline, technologies, frequencies, data rates, comparisons, and what is known and guessed about 6G and 7G.">
+  <meta name="author" content="Abdalrahim Ali">
+  <meta name="theme-color" content="#13233a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313233a'/%3E%3Cpath d='M3 16c2-8 4-8 6 0s4 8 6 0 3-6 4 0 2 5 3 0 1.5-4 2.2 0 1.2 3 1.8 0' fill='none' stroke='%23eef3f6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Up the Spectrum, back to top">
+      <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12c3-10 6-10 9 0s6 10 8 0 4-8 6 0 3 7 4.5 0 2.5-6 3.5 0 2 5 2.6 0 1.6-4 2-0" /></svg>
+      <span>Up the Spectrum</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#share">Sharing the air</a>
+      <a href="#generations">Generations</a>
+      <a href="#race">Download race</a>
+      <a href="#compare">Compare</a>
+      <a href="#future">6G and 7G</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <nav class="rail" aria-label="Jump to a generation">
+    <a href="#g1" style="--gc:var(--g1)"><span>1G</span></a>
+    <a href="#g2" style="--gc:var(--g2)"><span>2G</span></a>
+    <a href="#g3" style="--gc:var(--g3)"><span>3G</span></a>
+    <a href="#g4" style="--gc:var(--g4)"><span>4G</span></a>
+    <a href="#g5" style="--gc:var(--g5)"><span>5G</span></a>
+    <a href="#g6" class="is-projected" style="--gc:var(--g6)"><span>6G</span></a>
+    <a href="#g7" class="is-speculative" style="--gc:var(--g7)"><span>7G</span></a>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="hero-course">Activity 1: Evolution of Wireless Communication</p>
+        <h1><span class="h1-big">1G to 7G</span><span class="h1-small">Each mobile generation moved higher up the radio spectrum to carry more data.</span></h1>
+        <p class="lede">This site follows that climb. It starts with the analog car phones of 1979, passes through the networks in your pocket today, reaches the 6G standards being written now, and ends with 7G ideas that are still guesses. Pick a generation to see a sketch of its radio signal and the frequencies it uses.</p>
+      </div>
+
+      <div class="scope" style="--gc:var(--g4)">
+        <div class="scope-screen">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <p class="scope-tag" id="scopeTag">4G</p>
+          <p class="scope-note" id="scopeNote">Many subcarriers added together (OFDM)</p>
+        </div>
+        <div class="gen-picker" role="radiogroup" aria-label="Choose a generation">
+          <button role="radio" aria-checked="false" data-gen="1" style="--gc:var(--g1)">1G</button>
+          <button role="radio" aria-checked="false" data-gen="2" style="--gc:var(--g2)">2G</button>
+          <button role="radio" aria-checked="false" data-gen="3" style="--gc:var(--g3)">3G</button>
+          <button role="radio" aria-checked="true" data-gen="4" style="--gc:var(--g4)">4G</button>
+          <button role="radio" aria-checked="false" data-gen="5" style="--gc:var(--g5)">5G</button>
+          <button role="radio" aria-checked="false" data-gen="6" class="is-projected" style="--gc:var(--g6)">6G</button>
+          <button role="radio" aria-checked="false" data-gen="7" class="is-speculative" style="--gc:var(--g7)">7G</button>
+        </div>
+        <dl class="readout" aria-live="polite">
+          <div><dt>First service</dt><dd id="roYear">2009, Stockholm and Oslo</dd></div>
+          <div><dt>Main bands</dt><dd id="roBands">700 MHz to 2.6 GHz</dd></div>
+          <div><dt>Peak data rate</dt><dd id="roRate">100 Mbps (LTE) to over 1 Gbps (LTE-Advanced)</dd></div>
+          <div><dt>Status</dt><dd id="roStatus">Deployed worldwide</dd></div>
+        </dl>
+        <figure class="ruler-wrap">
+          <svg id="ruler" class="ruler" role="img" aria-labelledby="rulerTitle"><title id="rulerTitle">Frequency bands used by each generation on a logarithmic scale from 100 MHz to 10 THz</title></svg>
+          <figcaption>Frequency bands of each generation on a logarithmic scale. Each step on the axis is ten times the one before it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- KEY -->
+    <section class="key" aria-labelledby="keyTitle">
+      <h2 id="keyTitle" class="key-title">How to read this site</h2>
+      <ul class="key-list">
+        <li><span class="swatch swatch--solid"></span><strong>Solid lines</strong> mark established technology: standardized, built and measured in real networks.</li>
+        <li><span class="swatch swatch--dashed"></span><strong>Dashed lines</strong> mark 6G plans and targets. Standards bodies have agreed them, but no 6G network exists yet.</li>
+        <li><span class="swatch swatch--dotted"></span><strong>Dotted lines</strong> mark 7G speculation. No standard or plan exists, so these are research ideas only.</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="timeline" aria-labelledby="timelineTitle">
+      <div class="section-head">
+        <h2 id="timelineTitle">Timeline</h2>
+        <p>Major firsts for each generation. Switch to India to see when each step reached the country. Scroll the strip sideways or use the arrow buttons.</p>
+      </div>
+      <div class="tl-controls">
+        <div class="seg" role="radiogroup" aria-label="Which events to show">
+          <button role="radio" aria-checked="true" data-tl="world">World firsts</button>
+          <button role="radio" aria-checked="false" data-tl="india">India</button>
+          <button role="radio" aria-checked="false" data-tl="all">Both</button>
+        </div>
+        <div class="tl-arrows">
+          <button class="icon-btn" id="tlPrev" aria-label="Scroll timeline back">&#8592;</button>
+          <button class="icon-btn" id="tlNext" aria-label="Scroll timeline forward">&#8594;</button>
+        </div>
+      </div>
+      <div class="tl-track" id="tlTrack" tabindex="0" aria-label="Timeline events, scroll sideways">
+        <ol class="tl-list" id="tlList"></ol>
+      </div>
+    </section>
+
+    <!-- MULTIPLE ACCESS -->
+    <section class="section" id="share" aria-labelledby="shareTitle">
+      <div class="section-head">
+        <h2 id="shareTitle">How many phones share the same air</h2>
+        <p>Radio spectrum is limited, so every generation needs a rule for sharing it between users. This rule is called multiple access, and changing it is one of the biggest differences between generations. The grid shows frequency going up and time going right. Each colour is one user.</p>
+      </div>
+      <div class="share-wrap">
+        <div class="seg seg--wrap" role="radiogroup" aria-label="Multiple access method">
+          <button role="radio" aria-checked="true" data-ma="fdma" style="--gc:var(--g1)">FDMA, 1G</button>
+          <button role="radio" aria-checked="false" data-ma="tdma" style="--gc:var(--g2)">TDMA, 2G</button>
+          <button role="radio" aria-checked="false" data-ma="cdma" style="--gc:var(--g3)">CDMA, 3G</button>
+          <button role="radio" aria-checked="false" data-ma="ofdma" style="--gc:var(--g4)">OFDMA, 4G and 5G</button>
+          <button role="radio" aria-checked="false" data-ma="beams" style="--gc:var(--g5)">Beams, 5G and 6G</button>
+        </div>
+        <div class="share-stage">
+          <canvas id="maCanvas" role="img" aria-label="Diagram of how users share frequency and time"></canvas>
+          <div class="share-text" aria-live="polite">
+            <h3 id="maTitle">Frequency division (FDMA)</h3>
+            <p id="maText"></p>
+            <p class="share-users"><span class="u u1"></span>User A <span class="u u2"></span>User B <span class="u u3"></span>User C <span class="u u4"></span>User D</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERATIONS -->
+    <section class="section gens" id="generations" aria-labelledby="gensTitle">
+      <div class="section-head">
+        <h2 id="gensTitle">The seven generations</h2>
+        <p>Each generation below lists its key figures, the idea that made it work, its strengths and limits, and what people used it for. Figures come from the standards and sources listed at the end. Numbers in square brackets link to those sources.</p>
+      </div>
+
+      <!-- 1G -->
+      <article class="gen" id="g1" style="--gc:var(--g1)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">1G</p>
+          <div>
+            <h3><span class="sr-only">1G: </span>Analog voice calls on the move</h3>
+            <p class="era">1979 to the early 2000s</p>
+            <p class="status status--retired">Retired</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of a large brick-shaped 1G handset with a long antenna">
+              <rect x="70" y="40" width="62" height="160" rx="10" class="ink-fill"/>
+              <rect x="78" y="52" width="46" height="18" rx="3" class="screen"/>
+              <text x="101" y="65" class="lcd" text-anchor="middle">555-0179</text>
+              <g class="keys"><rect x="80" y="84" width="11" height="9" rx="2"/><rect x="95" y="84" width="11" height="9" rx="2"/><rect x="110" y="84" width="11" height="9" rx="2"/><rect x="80" y="98" width="11" height="9" rx="2"/><rect x="95" y="98" width="11" height="9" rx="2"/><rect x="110" y="98" width="11" height="9" rx="2"/><rect x="80" y="112" width="11" height="9" rx="2"/><rect x="95" y="112" width="11" height="9" rx="2"/><rect x="110" y="112" width="11" height="9" rx="2"/><rect x="80" y="126" width="11" height="9" rx="2"/><rect x="95" y="126" width="11" height="9" rx="2"/><rect x="110" y="126" width="11" height="9" rx="2"/></g>
+              <rect x="80" y="146" width="41" height="10" rx="3" class="gc-fill"/>
+              <g class="grille"><line x1="84" y1="172" x2="118" y2="172"/><line x1="84" y1="178" x2="118" y2="178"/><line x1="84" y1="184" x2="118" y2="184"/></g>
+              <rect x="114" y="6" width="7" height="36" rx="3" class="ink-fill"/>
+              <path d="M138 30c8 6 8 18 0 24M146 22c14 10 14 30 0 40" class="gc-stroke"/>
+            </svg>
+            <figcaption>A 1G handset weighed close to a kilogram and gave about half an hour of talk time.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">The first cellular networks carried voice as an analog radio signal. Each call used its own pair of radio channels, one for talking and one for listening, for as long as the call lasted. Handsets were heavy, anyone with a scanner could overhear calls, and there was no data service at all.</p>
+            <dl class="spec">
+              <div><dt>First commercial service</dt><dd>1979, NTT in Tokyo. NMT followed in the Nordic countries in 1981 and AMPS in the USA in 1983. <a class="cite" href="#src-11">[11]</a> <a class="cite" href="#src-12">[12]</a></dd></div>
+              <div><dt>Signal</dt><dd>Analog, with frequency modulation (FM) for the voice</dd></div>
+              <div><dt>Multiple access</dt><dd>FDMA, with separate uplink and downlink frequencies (FDD)</dd></div>
+              <div><dt>Frequencies</dt><dd>450 MHz (NMT-450) and 800 to 900 MHz (AMPS used 824 to 894 MHz)</dd></div>
+              <div><dt>Channel width</dt><dd>30 kHz in AMPS, 25 kHz in NMT</dd></div>
+              <div><dt>Data rate</dt><dd>Voice only. No mobile data service.</dd></div>
+              <div><dt>Main standards</dt><dd>AMPS, NMT, TACS and the NTT system</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that made it work: cells</h4>
+              <p>Earlier mobile radios used one powerful transmitter for a whole city, so only a few calls could happen at once. 1G split the city into small cells, each with a low-power base station. Cells far apart can reuse the same frequencies, and the network hands a call over to the next cell as the user moves. Every later generation keeps this idea.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Strengths</h4><ul><li>Phone calls from a car or the street for the first time</li><li>Handover between cells while moving</li><li>NMT added roaming between countries</li></ul></div>
+              <div><h4>Limits</h4><ul><li>No encryption, so calls could be overheard with a radio scanner <a class="cite" href="#src-14">[14]</a></li><li>Phone cloning fraud was common</li><li>One call per channel pair kept capacity low</li><li>Heavy handsets with short battery life</li><li>Each country had its own system</li></ul></div>
+              <div><h4>Used for</h4><ul><li>Car phones</li><li>Business calls</li><li>Field work by engineers and emergency staff</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> India never ran a public 1G network. Its mobile story began in 1995 on a digital GSM network.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2G -->
+      <article class="gen" id="g2" style="--gc:var(--g2)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">2G</p>
+          <div>
+            <h3><span class="sr-only">2G: </span>Digital calls and the text message</h3>
+            <p class="era">1991 to the present, now being switched off</p>
+            <p class="status status--retired">Being switched off in many countries</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of a small 2G candybar phone showing a text message">
+              <rect x="66" y="30" width="68" height="170" rx="22" class="ink-fill"/>
+              <rect x="76" y="48" width="48" height="44" rx="4" class="screen"/>
+              <rect x="84" y="58" width="32" height="22" rx="2" class="lcd-box"/>
+              <path d="M84 58l16 13 16-13" class="lcd-line"/>
+              <text x="100" y="89" class="lcd" text-anchor="middle">1 new SMS</text>
+              <ellipse cx="100" cy="110" rx="18" ry="7" class="gc-fill"/>
+              <g class="keys"><rect x="76" y="126" width="13" height="9" rx="4"/><rect x="93" y="126" width="13" height="9" rx="4"/><rect x="110" y="126" width="13" height="9" rx="4"/><rect x="76" y="140" width="13" height="9" rx="4"/><rect x="93" y="140" width="13" height="9" rx="4"/><rect x="110" y="140" width="13" height="9" rx="4"/><rect x="76" y="154" width="13" height="9" rx="4"/><rect x="93" y="154" width="13" height="9" rx="4"/><rect x="110" y="154" width="13" height="9" rx="4"/><rect x="76" y="168" width="13" height="9" rx="4"/><rect x="93" y="168" width="13" height="9" rx="4"/><rect x="110" y="168" width="13" height="9" rx="4"/></g>
+              <path d="M140 46c7 5 7 15 0 20M148 40c12 9 12 25 0 32" class="gc-stroke"/>
+            </svg>
+            <figcaption>2G phones shrank to pocket size, and the SIM card and SMS arrived.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">2G turned the voice into digital data before sending it. Digital data can be compressed, checked for errors and encrypted, so more calls fit into the same spectrum and strangers can no longer listen in easily. The SIM card and the text message (SMS) both arrived with 2G. Later upgrades, GPRS (called 2.5G) and EDGE (called 2.75G), added slow packet data for email and simple web pages.</p>
+            <dl class="spec">
+              <div><dt>First commercial service</dt><dd>1991, GSM in Finland. CDMA networks using IS-95 followed in 1995. <a class="cite" href="#src-10">[10]</a></dd></div>
+              <div><dt>Signal</dt><dd>Digital. GMSK modulation in GSM and 8-PSK in EDGE</dd></div>
+              <div><dt>Multiple access</dt><dd>TDMA in GSM, with 8 time slots on each 200 kHz carrier. CDMA in IS-95, with 1.25 MHz carriers.</dd></div>
+              <div><dt>Frequencies</dt><dd>900 and 1800 MHz. The Americas used 850 and 1900 MHz.</dd></div>
+              <div><dt>Data rate</dt><dd>9.6 kbps in GSM, up to about 114 kbps with GPRS, up to 384 kbps with EDGE <a class="cite" href="#src-13">[13]</a></dd></div>
+              <div><dt>Main standards</dt><dd>GSM, IS-95 (cdmaOne), D-AMPS and PDC</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that made it work: time slots</h4>
+              <p>A GSM carrier is 200 kHz wide and eight users share it. Each phone sends a short burst, about 0.577 ms long, in its own time slot and then waits while the other seven take their turns. The cycle repeats every 4.6 ms, so the conversation sounds continuous.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Strengths</h4><ul><li>Encryption and the SIM card made calls private and cloning hard</li><li>SMS, and later MMS picture messages</li><li>More calls fit into each MHz of spectrum</li><li>Smaller phones with longer battery life</li><li>One standard, GSM, worked in most countries</li></ul></div>
+              <div><h4>Limits</h4><ul><li>Data speeds were measured in kilobits per second</li><li>Calls drop suddenly when the signal is too weak to decode</li><li>The original A5/1 encryption was later broken</li><li>Data and voice competed for the same time slots</li></ul></div>
+              <div><h4>Used for</h4><ul><li>Voice calls and SMS for billions of people</li><li>Prepaid mobile plans</li><li>Early mobile email and WAP pages</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> The first mobile call in India was made on 31 July 1995 on a GSM network. Jyoti Basu in Kolkata called Sukh Ram in New Delhi. <a class="cite" href="#src-18">[18]</a></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3G -->
+      <article class="gen" id="g3" style="--gc:var(--g3)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">3G</p>
+          <div>
+            <h3><span class="sr-only">3G: </span>The phone gets the internet</h3>
+            <p class="era">2001 to the early 2020s</p>
+            <p class="status status--retired">Mostly switched off</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of an early 3G smartphone on a video call">
+              <rect x="60" y="24" width="80" height="178" rx="14" class="ink-fill"/>
+              <rect x="68" y="44" width="64" height="104" rx="3" class="screen"/>
+              <circle cx="100" cy="82" r="16" class="gc-fill"/>
+              <path d="M76 140c4-22 44-22 48 0" class="gc-fill"/>
+              <rect x="108" y="116" width="20" height="26" rx="2" class="lcd-box"/>
+              <circle cx="100" cy="34" r="3" class="paper-fill"/>
+              <g class="keys"><rect x="70" y="158" width="60" height="12" rx="6"/><rect x="70" y="176" width="18" height="10" rx="3"/><rect x="91" y="176" width="18" height="10" rx="3"/><rect x="112" y="176" width="18" height="10" rx="3"/></g>
+              <path d="M146 40c7 5 7 15 0 20M154 34c12 9 12 25 0 32" class="gc-stroke"/>
+            </svg>
+            <figcaption>3G phones added a front camera for video calls and a real web browser.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">3G was designed for data as much as for voice. The ITU's IMT-2000 requirements asked for 2 Mbps for a user standing still and 384 kbps for a user walking. That was enough for web browsing, video calls and the first app stores. Upgrades called HSPA and HSPA+, often called 3.5G, pushed downloads to tens of megabits per second.</p>
+            <dl class="spec">
+              <div><dt>First commercial service</dt><dd>October 2001, NTT DoCoMo's FOMA service in Japan</dd></div>
+              <div><dt>Requirements</dt><dd>ITU IMT-2000</dd></div>
+              <div><dt>Multiple access</dt><dd>CDMA. W-CDMA uses 5 MHz carriers and CDMA2000 uses 1.25 MHz carriers.</dd></div>
+              <div><dt>Frequencies</dt><dd>Mainly around 2.1 GHz (1920 to 1980 MHz up, 2110 to 2170 MHz down), plus 850, 900 and 1900 MHz</dd></div>
+              <div><dt>Data rate</dt><dd>384 kbps to 2 Mbps in UMTS, 14.4 Mbps with HSDPA, up to 42 Mbps with HSPA+ <a class="cite" href="#src-13">[13]</a></dd></div>
+              <div><dt>Main standards</dt><dd>UMTS / W-CDMA from 3GPP, CDMA2000 from 3GPP2, and TD-SCDMA</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that made it work: codes</h4>
+              <p>In CDMA every user sends at the same time on the same frequency. Each user's bits are multiplied by a fast personal code, running at 3.84 million chips per second in W-CDMA. The receiver multiplies the incoming signal by the same code. That recovers its own user's data and leaves everyone else as weak background noise.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Strengths</h4><ul><li>Mobile internet and email became practical</li><li>Video calling and mobile TV</li><li>Smartphones and app stores took off</li><li>3GPP, set up in 1998, gave the world one shared path for standards</li></ul></div>
+              <div><h4>Limits</h4><ul><li>Spectrum licences were very expensive</li><li>Phones and base stations used a lot of power</li><li>Too slow for smooth HD video</li><li>Delays often above 100 ms</li></ul></div>
+              <div><h4>Used for</h4><ul><li>Web browsing and email</li><li>Maps with GPS navigation</li><li>Video calls</li><li>Downloading apps</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> The first 3G service in India started in December 2008.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4G -->
+      <article class="gen" id="g4" style="--gc:var(--g4)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">4G</p>
+          <div>
+            <h3><span class="sr-only">4G: </span>Broadband in your pocket</h3>
+            <p class="era">2009 to the present</p>
+            <p class="status status--live">Deployed worldwide</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of a 4G touchscreen smartphone playing a video">
+              <rect x="58" y="16" width="84" height="190" rx="16" class="ink-fill"/>
+              <rect x="64" y="30" width="72" height="162" rx="6" class="screen"/>
+              <rect x="70" y="40" width="60" height="40" rx="3" class="gc-fill"/>
+              <path d="M95 52v16l13-8z" class="paper-fill"/>
+              <rect x="70" y="86" width="60" height="4" rx="2" class="lcd-box"/>
+              <rect x="70" y="86" width="34" height="4" rx="2" class="gc-fill"/>
+              <g class="tiles"><rect x="70" y="100" width="18" height="18" rx="4"/><rect x="91" y="100" width="18" height="18" rx="4"/><rect x="112" y="100" width="18" height="18" rx="4"/><rect x="70" y="122" width="18" height="18" rx="4"/><rect x="91" y="122" width="18" height="18" rx="4"/><rect x="112" y="122" width="18" height="18" rx="4"/><rect x="70" y="144" width="18" height="18" rx="4"/><rect x="91" y="144" width="18" height="18" rx="4"/><rect x="112" y="144" width="18" height="18" rx="4"/></g>
+              <path d="M148 40c7 5 7 15 0 20M156 34c12 9 12 25 0 32" class="gc-stroke"/>
+            </svg>
+            <figcaption>4G made HD video and the app economy normal on phones.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">4G LTE dropped the separate network for voice calls. Everything, including voice (VoLTE), now travels as internet packets. LTE uses OFDMA, which splits a wide channel into many narrow subcarriers, together with several antennas at each end, a technique called MIMO. The result was fast enough for HD video streaming and for the apps most people now use every day.</p>
+            <dl class="spec">
+              <div><dt>First commercial service</dt><dd>December 2009, TeliaSonera in Stockholm and Oslo</dd></div>
+              <div><dt>Requirements</dt><dd>ITU IMT-Advanced, met by LTE-Advanced</dd></div>
+              <div><dt>Multiple access</dt><dd>OFDMA in the downlink, SC-FDMA in the uplink</dd></div>
+              <div><dt>Frequencies</dt><dd>700 MHz to 2.6 GHz in most countries. India uses 850, 1800, 2100 and 2300 MHz.</dd></div>
+              <div><dt>Channel width</dt><dd>Up to 20 MHz per carrier, combined up to 100 MHz with carrier aggregation in LTE-Advanced</dd></div>
+              <div><dt>Data rate</dt><dd>100 Mbps and more in LTE, 1 Gbps and more in LTE-Advanced</dd></div>
+              <div><dt>Core network</dt><dd>All-IP Evolved Packet Core (EPC)</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that made it work: many narrow subcarriers</h4>
+              <p>OFDM splits a 20 MHz LTE channel into 1,200 subcarriers spaced 15 kHz apart. Each narrow subcarrier sends its data slowly, which makes it hard for echoes from buildings to scramble the signal. A scheduler in the base station hands out blocks of subcarriers to different users every millisecond.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Strengths</h4><ul><li>HD video streaming and video calls</li><li>Low cost per gigabyte of data</li><li>Shorter delay, about 30 to 50 ms in typical networks</li><li>A simpler all-IP network</li></ul></div>
+              <div><h4>Limits</h4><ul><li>Slows down in crowded places like stadiums</li><li>Delay too long for remote control of machines</li><li>Not built for millions of tiny sensors</li><li>Heavy data use drains phone batteries</li></ul></div>
+              <div><h4>Used for</h4><ul><li>Streaming and social media</li><li>Ride hailing and food delivery apps</li><li>Mobile payments such as UPI</li><li>Online gaming</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> Airtel launched India's first 4G service in Kolkata in April 2012. After Reliance Jio launched in September 2016, mobile data prices fell sharply and data use grew very fast.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5G -->
+      <article class="gen" id="g5" style="--gc:var(--g5)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">5G</p>
+          <div>
+            <h3><span class="sr-only">5G: </span>One network for phones, machines and factories</h3>
+            <p class="era">2019 to the present</p>
+            <p class="status status--live">Deployed and growing</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of a 5G antenna array sending narrow beams to a phone, a car and a sensor">
+              <g class="array"><rect x="14" y="70" width="34" height="80" rx="4" class="ink-fill"/><circle cx="23" cy="80" r="3"/><circle cx="31" cy="80" r="3"/><circle cx="39" cy="80" r="3"/><circle cx="23" cy="90" r="3"/><circle cx="31" cy="90" r="3"/><circle cx="39" cy="90" r="3"/><circle cx="23" cy="100" r="3"/><circle cx="31" cy="100" r="3"/><circle cx="39" cy="100" r="3"/><circle cx="23" cy="110" r="3"/><circle cx="31" cy="110" r="3"/><circle cx="39" cy="110" r="3"/><circle cx="23" cy="120" r="3"/><circle cx="31" cy="120" r="3"/><circle cx="39" cy="120" r="3"/><circle cx="23" cy="130" r="3"/><circle cx="31" cy="130" r="3"/><circle cx="39" cy="130" r="3"/><circle cx="23" cy="140" r="3"/><circle cx="31" cy="140" r="3"/><circle cx="39" cy="140" r="3"/></g>
+              <rect x="27" y="150" width="8" height="56" class="ink-fill"/>
+              <path d="M50 100L150 40L156 56Z" class="beam"/>
+              <path d="M50 110L160 112L158 126Z" class="beam"/>
+              <path d="M50 120L140 180L132 192Z" class="beam"/>
+              <rect x="150" y="26" width="24" height="42" rx="5" class="ink-fill"/><rect x="153" y="31" width="18" height="30" rx="2" class="screen"/>
+              <path d="M158 112h30l-5-12h-20z M154 112h38v12h-38z" class="ink-fill"/><circle cx="162" cy="126" r="5" class="gc-fill"/><circle cx="184" cy="126" r="5" class="gc-fill"/>
+              <rect x="124" y="180" width="24" height="24" rx="12" class="ink-fill"/><circle cx="136" cy="192" r="5" class="gc-fill"/>
+            </svg>
+            <figcaption>Massive MIMO arrays aim separate beams at phones, cars and sensors.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">5G New Radio (NR) was designed for three kinds of use: faster mobile broadband (eMBB), very reliable links with very short delay (URLLC), and huge numbers of small devices (mMTC). It adds new spectrum around 3.5 GHz and millimetre-wave bands above 24 GHz. Its large antenna arrays, called massive MIMO, aim a narrow beam at each user.</p>
+            <dl class="spec">
+              <div><dt>First commercial service</dt><dd>April 2019, South Korea and the USA. 3GPP Release 15, finished in 2018, holds the first 5G NR specifications.</dd></div>
+              <div><dt>Requirements</dt><dd>ITU IMT-2020 <a class="cite" href="#src-3">[3]</a></dd></div>
+              <div><dt>Multiple access</dt><dd>OFDMA with flexible subcarrier spacing of 15 to 120 kHz, plus spatial multiplexing with beams</dd></div>
+              <div><dt>Frequencies</dt><dd>FR1: 410 MHz to 7.125 GHz, with 3.3 to 3.8 GHz as the main band. FR2: 24.25 to 71 GHz (millimetre wave). India uses 700 MHz, 3.3 GHz and 26 GHz.</dd></div>
+              <div><dt>Peak data rate</dt><dd>20 Gbps downlink and 10 Gbps uplink (IMT-2020 requirement)</dd></div>
+              <div><dt>User experienced rate</dt><dd>100 Mbps downlink (IMT-2020 requirement)</dd></div>
+              <div><dt>Latency</dt><dd>1 ms for URLLC and 4 ms for eMBB over the radio link (IMT-2020 requirement)</dd></div>
+              <div><dt>Connection density</dt><dd>1 million devices per square kilometre</dd></div>
+              <div><dt>Key technologies</dt><dd>Massive MIMO, beamforming, network slicing, cloud-native core, edge computing</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that made it work: beams</h4>
+              <p>A 5G base station can have 64 or more antenna elements. By shifting the timing of the signal at each element, it forms a narrow beam that points at one phone. Two phones in different directions can then use the same frequency at the same time, and capacity multiplies.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Strengths</h4><ul><li>Large capacity in busy places</li><li>Short delay for machines and vehicles</li><li>Network slicing gives a factory or hospital its own virtual network</li><li>Fast home broadband without cables</li></ul></div>
+              <div><h4>Limits</h4><ul><li>Millimetre waves travel short distances and are blocked by walls, trees and even hands</li><li>Needs many small cells connected by fibre</li><li>Expensive to build</li><li>Many early networks still depend on a 4G core (non-standalone mode)</li><li>Rural coverage is still uneven</li></ul></div>
+              <div><h4>Used for</h4><ul><li>Fixed wireless home broadband</li><li>4K streaming, cloud gaming and AR/VR</li><li>Smart factories and ports</li><li>Connected vehicles (C-V2X)</li><li>Smart city sensors</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> 5G services were launched in India on 1 October 2022 at the India Mobile Congress in New Delhi. <a class="cite" href="#src-15">[15]</a> Since 2024, 3GPP Release 18 has extended 5G as "5G-Advanced", adding AI features and better energy saving.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6G -->
+      <article class="gen gen--projected" id="g6" style="--gc:var(--g6)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">6G</p>
+          <div>
+            <h3><span class="sr-only">6G: </span>A network that also senses</h3>
+            <p class="era">Expected around 2030</p>
+            <p class="status status--projected">In standardization. Figures are targets, not measurements.</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Drawing of a 6G scene with a satellite, a base station sensing a drone, and a person wearing XR glasses">
+              <g class="dash-stroke"><path d="M150 30L110 110"/><path d="M60 120L150 150"/><path d="M60 120L120 60"/></g>
+              <rect x="140" y="20" width="24" height="16" rx="2" class="ink-fill"/><rect x="118" y="24" width="20" height="8" class="gc-fill"/><rect x="166" y="24" width="20" height="8" class="gc-fill"/>
+              <rect x="44" y="100" width="20" height="30" rx="3" class="ink-fill"/><rect x="51" y="130" width="6" height="70" class="ink-fill"/>
+              <path d="M110 56h20M120 50v12" class="ink-stroke"/><circle cx="110" cy="56" r="5" class="gc-fill"/><circle cx="130" cy="56" r="5" class="gc-fill"/>
+              <circle cx="96" cy="76" r="16" class="sense"/><circle cx="96" cy="76" r="28" class="sense"/>
+              <circle cx="160" cy="138" r="12" class="ink-fill"/><path d="M142 200c0-30 36-30 36 0z" class="ink-fill"/>
+              <rect x="146" y="132" width="28" height="9" rx="4" class="gc-fill"/>
+            </svg>
+            <figcaption>Projected: 6G may link satellites, sense objects such as drones, and serve XR glasses.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">6G is not a product yet. The ITU approved its framework, called IMT-2030, in November 2023. 3GPP is studying the radio design in Release 20 and plans the first 6G specifications in Release 21. First commercial networks are expected around 2030. Every figure in this section is a target or a candidate idea, not a measured result. <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-5">[5]</a></p>
+            <dl class="spec spec--projected">
+              <div><dt>Framework</dt><dd>ITU-R Recommendation M.2160 (IMT-2030), November 2023 <a class="cite" href="#src-1">[1]</a></dd></div>
+              <div><dt>Peak data rate target</dt><dd>50, 100 or 200 Gbps, depending on the use case <a class="cite" href="#src-19">[19]</a></dd></div>
+              <div><dt>User experienced rate target</dt><dd>300 or 500 Mbps</dd></div>
+              <div><dt>Latency target</dt><dd>0.1 to 1 ms over the air</dd></div>
+              <div><dt>Connection density target</dt><dd>1 million to 100 million devices per square kilometre</dd></div>
+              <div><dt>Mobility target</dt><dd>500 to 1,000 km/h</dd></div>
+              <div><dt>Positioning target</dt><dd>1 to 10 cm accuracy</dd></div>
+              <div><dt>Candidate spectrum</dt><dd>The upper mid-band around 7 to 15 GHz, and sub-terahertz bands above 100 GHz for short links</dd></div>
+              <div><dt>Candidate technologies</dt><dd>AI-native radio and network, integrated sensing and communication (ISAC), extreme MIMO, reconfigurable intelligent surfaces, built-in satellite links, battery-free ambient IoT devices</dd></div>
+            </dl>
+            <div class="key-idea">
+              <h4>The idea that may define it: sensing and communication together</h4>
+              <p>A radio signal that bounces off objects carries information about them. With ISAC, a 6G base station could use its own transmissions like a radar to detect drones, track movement or map a room, while it keeps sending data to phones.</p>
+            </div>
+            <div class="tri">
+              <div><h4>Expected strengths</h4><ul><li>Much higher capacity in crowded places</li><li>Positioning accurate to centimetres</li><li>Coverage everywhere by joining ground and satellite networks</li><li>Lower energy use for each bit sent</li></ul></div>
+              <div><h4>Open problems</h4><ul><li>Sub-terahertz signals fade quickly in air and through objects</li><li>Radio hardware at these frequencies uses a lot of power</li><li>New spectrum must be agreed at the WRC-27 radio conference</li><li>Privacy, since the network could sense people</li><li>Cost for operators still paying for 5G</li></ul></div>
+              <div><h4>Proposed uses</h4><ul><li>XR and holographic calls</li><li>Digital twins of factories and cities</li><li>Sensing services such as fall detection</li><li>Teams of robots and self-driving vehicles</li></ul></div>
+            </div>
+            <p class="india"><strong>In India.</strong> India released its Bharat 6G Vision in March 2023 and formed the Bharat 6G Alliance. In 2026 the Department of Telecommunications published a spectrum roadmap for 6G. <a class="cite" href="#src-16">[16]</a> <a class="cite" href="#src-17">[17]</a></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7G -->
+      <article class="gen gen--speculative" id="g7" style="--gc:var(--g7)">
+        <header class="gen-head">
+          <p class="gen-num" aria-hidden="true">7G</p>
+          <div>
+            <h3><span class="sr-only">7G: </span>An open question</h3>
+            <p class="era">Perhaps around 2040, if the pattern holds</p>
+            <p class="status status--speculative">Speculation. No standard and no plan exist.</p>
+          </div>
+        </header>
+        <div class="gen-body">
+          <figure class="gen-fig">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Abstract drawing of connected nodes around a question mark">
+              <g class="dot-stroke"><path d="M40 60L100 110L160 50M40 170L100 110L170 170M100 30V110M20 110H180"/></g>
+              <circle cx="40" cy="60" r="9" class="gc-fill"/><circle cx="160" cy="50" r="7" class="gc-fill"/><circle cx="40" cy="170" r="7" class="gc-fill"/><circle cx="170" cy="170" r="10" class="gc-fill"/><circle cx="100" cy="30" r="6" class="gc-fill"/><circle cx="20" cy="110" r="5" class="gc-fill"/><circle cx="180" cy="110" r="5" class="gc-fill"/>
+              <circle cx="100" cy="110" r="30" class="ink-fill"/>
+              <text x="100" y="124" text-anchor="middle" class="qmark">?</text>
+            </svg>
+            <figcaption>Speculative: nobody knows yet what 7G will connect, or if it will exist.</figcaption>
+          </figure>
+          <div class="gen-main">
+            <p class="gen-intro">No organisation has started work on 7G. The ITU and 3GPP have no 7G process, and no performance figures exist. Past generations arrived about ten years apart, so 7G talks might begin in the mid-2030s, with networks around 2040. That date is only a pattern from the past. Some researchers now ask whether there will be a 7G at all, and what would justify it. <a class="cite" href="#src-20">[20]</a></p>
+            <div class="key-idea key-idea--speculative">
+              <h4>Why this site gives no 7G numbers</h4>
+              <p>A generation gets its figures from an ITU framework and then from tested hardware. 7G has neither, so any 7G speed you read online is a guess. This site shows a question mark instead.</p>
+            </div>
+            <h4 class="ideas-title">Ideas researchers have written about</h4>
+            <ul class="ideas">
+              <li><span>Terahertz and light-based wireless links (visible light and infrared) for very short, very fast connections</span></li>
+              <li><span>Networks that plan, repair and tune themselves with AI, with little human control <a class="cite" href="#src-19">[19]</a></span></li>
+              <li><span>One network joining ground, air, sea and space, including large satellite constellations</span></li>
+              <li><span>Security designed to resist attacks by quantum computers, and perhaps quantum key distribution <a class="cite" href="#src-20">[20]</a></span></li>
+              <li><span>Devices that harvest their own energy and need no battery</span></li>
+              <li><span>Networks that work with the power grid to cut energy use <a class="cite" href="#src-20">[20]</a></span></li>
+              <li><span>The most speculative ideas: brain-computer interfaces and sending touch over the network</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- DOWNLOAD RACE -->
+    <section class="section" id="race" aria-labelledby="raceTitle">
+      <div class="section-head">
+        <h2 id="raceTitle">Download race</h2>
+        <p>How long would the same file take on each generation? Choose a file and a speed type. Everyday speeds are rough typical values. Peak speeds are the best case from each standard.</p>
+      </div>
+      <div class="race-controls">
+        <fieldset class="seg seg--wrap">
+          <legend>File</legend>
+          <label><input type="radio" name="file" value="3" checked><span>Photo, 3 MB</span></label>
+          <label><input type="radio" name="file" value="5"><span>Song, 5 MB</span></label>
+          <label><input type="radio" name="file" value="2000"><span>HD movie, 2 GB</span></label>
+          <label><input type="radio" name="file" value="60000"><span>Video game, 60 GB</span></label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Speed</legend>
+          <label><input type="radio" name="speed" value="typical" checked><span>Everyday</span></label>
+          <label><input type="radio" name="speed" value="peak"><span>Peak</span></label>
+        </fieldset>
+        <button class="btn" id="raceGo">Start the race</button>
+      </div>
+      <ol class="race" id="raceList" aria-live="polite"></ol>
+      <p class="note" id="raceNote">Bar length uses a logarithmic scale, because the slowest time can be millions of times the fastest.</p>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="section" id="compare" aria-labelledby="compareTitle">
+      <div class="section-head">
+        <h2 id="compareTitle">Side by side</h2>
+        <p>The main figures for every generation in one table. Latency values for 2G to 5G are approximate figures for typical networks. The 6G row shows ITU targets.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Comparison table, scroll sideways on small screens">
+        <table class="cmp">
+          <caption class="sr-only">Comparison of mobile generations 1G to 7G</caption>
+          <thead>
+            <tr><th scope="col">Generation</th><th scope="col">First service</th><th scope="col">Signal and access</th><th scope="col">Core technologies</th><th scope="col">Main bands</th><th scope="col">Peak data rate</th><th scope="col">Latency</th><th scope="col">What it added</th></tr>
+          </thead>
+          <tbody>
+            <tr style="--gc:var(--g1)"><th scope="row">1G</th><td>1979</td><td>Analog FM, FDMA</td><td>Cells, frequency reuse, handover</td><td>450 MHz, 800–900 MHz</td><td>Voice only</td><td>Not applicable</td><td>Mobile voice calls</td></tr>
+            <tr style="--gc:var(--g2)"><th scope="row">2G</th><td>1991</td><td>Digital, TDMA or CDMA</td><td>GSM, GPRS, EDGE, SIM card</td><td>900, 1800 MHz</td><td>9.6 kbps to 384 kbps</td><td>300–1000 ms</td><td>SMS, encryption</td></tr>
+            <tr style="--gc:var(--g3)"><th scope="row">3G</th><td>2001</td><td>Digital, CDMA</td><td>UMTS, HSPA, packet core</td><td>Around 2.1 GHz</td><td>2 Mbps to 42 Mbps</td><td>100–200 ms</td><td>Mobile internet, video calls</td></tr>
+            <tr style="--gc:var(--g4)"><th scope="row">4G</th><td>2009</td><td>OFDMA, SC-FDMA</td><td>LTE, MIMO, all-IP, VoLTE</td><td>0.7–2.6 GHz</td><td>100 Mbps to 1 Gbps+</td><td>30–50 ms</td><td>HD video, app economy</td></tr>
+            <tr style="--gc:var(--g5)"><th scope="row">5G</th><td>2019</td><td>OFDMA with beams</td><td>NR, massive MIMO, slicing</td><td>3.5 GHz, 24–71 GHz</td><td>20 Gbps</td><td>1 ms target, 10–20 ms typical</td><td>IoT, low delay, slicing</td></tr>
+            <tr class="row-projected" style="--gc:var(--g6)"><th scope="row">6G</th><td>About 2030 (planned)</td><td>To be decided in Release 21</td><td>AI-native radio, ISAC, sub-THz</td><td>7–15 GHz, above 100 GHz (candidates)</td><td>50–200 Gbps (target)</td><td>0.1–1 ms (target)</td><td>Sensing, built-in AI, global coverage</td></tr>
+            <tr class="row-speculative" style="--gc:var(--g7)"><th scope="row">7G</th><td>Unknown</td><td>Unknown</td><td>Research ideas only</td><td>Terahertz, light? (guess)</td><td>No figures exist</td><td>No figures exist</td><td>Unknown</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-head">
+          <h3 id="chartTitle">Peak data rate, logarithmic scale</h3>
+          <div class="seg" role="radiogroup" aria-label="Chart measure">
+            <button role="radio" aria-checked="true" data-metric="rate">Peak data rate</button>
+            <button role="radio" aria-checked="false" data-metric="latency">Latency</button>
+          </div>
+        </div>
+        <svg id="chart" class="chart" role="img" aria-labelledby="chartTitle chartDesc"><desc id="chartDesc">Bar chart comparing generations</desc></svg>
+        <p class="note" id="chartNote"></p>
+      </div>
+    </section>
+
+    <!-- FUTURE -->
+    <section class="section" id="future" aria-labelledby="futureTitle">
+      <div class="section-head">
+        <h2 id="futureTitle">6G and 7G: what is decided and what is guessed</h2>
+        <p>News stories often mix 6G targets, 6G marketing and 7G science fiction. This section separates them.</p>
+      </div>
+
+      <div class="future-grid">
+        <div class="future-col future-col--projected">
+          <h3>6G roadmap</h3>
+          <p>Dates up to 2026 have happened. Later dates are plans from 3GPP and the ITU and may move. <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-8">[8]</a></p>
+          <ol class="road">
+            <li class="done"><b>November 2023.</b> The ITU approves the IMT-2030 framework for 6G.</li>
+            <li class="done"><b>2025 to 2027.</b> 3GPP Release 20 studies the 6G radio and core network.</li>
+            <li class="done"><b>June 2026.</b> 3GPP agrees the timeline for Release 21, the first 6G release.</li>
+            <li class="planned"><b>2027.</b> 3GPP plans to approve the 6G work item, and the ITU opens its window for 6G proposals.</li>
+            <li class="planned"><b>Late 2028 to early 2029.</b> Release 21 specifications are planned to be frozen.</li>
+            <li class="planned"><b>About 2030.</b> First commercial 6G networks are expected.</li>
+          </ol>
+        </div>
+        <div class="future-col future-col--speculative">
+          <h3>7G status</h3>
+          <p>There is no 7G roadmap. Here is what can be said honestly:</p>
+          <ul class="plain">
+            <li>No standards body has a 7G study or framework.</li>
+            <li>Research papers on 7G are vision papers. They describe possibilities, not designs.</li>
+            <li>If the pattern of past generations holds, 7G would follow 6G by about ten years.</li>
+            <li>A 7G may only be needed if 6G cannot be stretched to meet future demand. <a class="cite" href="#src-20">[20]</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sorter">
+        <h3>Fact, plan or guess?</h3>
+        <p>Read each statement and decide what kind of claim it is. Your answer is checked straight away.</p>
+        <ol class="sort-list" id="sortList"></ol>
+        <p class="sort-score" id="sortScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quizTitle">
+      <div class="section-head">
+        <h2 id="quizTitle">Quick quiz</h2>
+        <p>Six questions on what this site covers. Pick an answer to see if it is right.</p>
+      </div>
+      <ol class="quiz" id="quizList"></ol>
+      <div class="quiz-foot">
+        <p class="quiz-score" id="quizScore" aria-live="polite">Score: 0 of 6</p>
+        <button class="btn btn--quiet" id="quizReset">Try again</button>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-head">
+        <h2 id="sourcesTitle">Sources</h2>
+        <p>Standards documents come first, then industry, history and government sources, then research papers. All links were checked in December 2026.</p>
+      </div>
+      <ol class="sources">
+        <li id="src-1">ITU-R, Recommendation M.2160-0, "Framework and overall objectives of the future development of IMT for 2030 and beyond", 2023. <a href="https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.2160-0-202311-I!!PDF-E.pdf" target="_blank" rel="noopener">itu.int</a></li>
+        <li id="src-2">ITU-R Working Party 5D, "IMT-2030 (6G)" information page. <a href="https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/pages/default.aspx" target="_blank" rel="noopener">itu.int</a></li>
+        <li id="src-3">ITU-R, Report M.2410, "Minimum requirements related to technical performance for IMT-2020 radio interface(s)", 2017. <a href="https://www.itu.int/pub/R-REP-M.2410" target="_blank" rel="noopener">itu.int</a></li>
+        <li id="src-4">ETSI, "Mobile technologies", covering GSM, UMTS, LTE and 5G. <a href="https://www.etsi.org/technologies/mobile" target="_blank" rel="noopener">etsi.org</a></li>
+        <li id="src-5">3GPP, news article on Release 20, which advances 5G and holds the 6G studies, with the Release 21 plan. <a href="https://www.3gpp.org/news-events/3gpp-news/sa-rel20" target="_blank" rel="noopener">3gpp.org</a></li>
+        <li id="src-6">Qualcomm, "Building the 6G standard: what 3GPP's June 2026 plenary decisions mean for device makers", 2026. <a href="https://www.qualcomm.com/news/onq/2026/06/6g-standardization-release-21-milestones" target="_blank" rel="noopener">qualcomm.com</a></li>
+        <li id="src-7">Ericsson, blog post on 6G standardization milestones and radio access network decisions, June 2026. <a href="https://www.ericsson.com/en/blog/2026/6/6g-standardization-key-milestones-and-ran-decisions" target="_blank" rel="noopener">ericsson.com</a></li>
+        <li id="src-8">IEEE ComSoc Technology Blog, "ITU-R WP5D and 3GPP work schedules for development of IMT-2030 radio interface recommendations", October 2026. <a href="https://techblog.comsoc.org/2026/10/06/itu-r-wp5d-3gpp-work-schedules-for-development-of-imt-2030-terrestrial-radio-interface-rit-srit-recommendations/" target="_blank" rel="noopener">techblog.comsoc.org</a></li>
+        <li id="src-9">3GPP, "GSM specifications": history of how the GSM standard was written. <a href="https://www.3gpp.org/specifications-technologies/specifications-by-series/gsm-specifications" target="_blank" rel="noopener">3gpp.org</a></li>
+        <li id="src-10">ETSI, "2G: GSM", including GPRS and EDGE. <a href="https://www.etsi.org/technologies/mobile/2g" target="_blank" rel="noopener">etsi.org</a></li>
+        <li id="src-11">IEEE Communications Society, "Happy anniversary, mobile phone", Communications Technology News. <a href="https://comsoc.org/publications/ctn/happy-anniversary-mobile-phone" target="_blank" rel="noopener">comsoc.org</a></li>
+        <li id="src-12">Ministry of Internal Affairs and Communications, Japan, White Paper 2022, Section 1, on NTT's 1979 service. <a href="https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/whitepaper/2022/pdf/09_Section-1.pdf" target="_blank" rel="noopener">soumu.go.jp</a></li>
+        <li id="src-13">NPTEL, "Historical context of 2G, 3G and 4G wireless standards", IIT course notes. <a href="https://archive.nptel.ac.in/content/storage2/courses/117104099/Historical_Context.pdf" target="_blank" rel="noopener">nptel.ac.in</a></li>
+        <li id="src-14">AT&amp;T, "History of the mobile phone: from 1G to 5G", 2024. <a href="https://www.att.com/blog/history-of-the-mobile-phone-from-1g-to-5g/" target="_blank" rel="noopener">att.com</a></li>
+        <li id="src-15">Press Information Bureau, Government of India, "Prime Minister launches 5G services in India", 1 October 2022. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1864246" target="_blank" rel="noopener">pib.gov.in</a></li>
+        <li id="src-16">Department of Telecommunications, Government of India, "Bharat 6G". <a href="https://dot.gov.in/bharat-6g" target="_blank" rel="noopener">dot.gov.in</a></li>
+        <li id="src-17">Press Information Bureau, "Bharat 6G Alliance and spectrum roadmap for 6G in India", 22 July 2026. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2287851" target="_blank" rel="noopener">pib.gov.in</a></li>
+        <li id="src-18">Business Standard, "ATC India's Umang Das recalls the day India's mobile revolution began", 2020. <a href="https://www.business-standard.com/article/opinion/atc-india-s-umang-das-recalls-the-day-india-s-mobile-revolution-began-120072301938_1.html" target="_blank" rel="noopener">business-standard.com</a></li>
+        <li id="src-19">H. Pennanen, T. Hänninen, O. Tervo, A. Tölli and M. Latva-aho, "6G: The intelligent network of everything", arXiv:2407.09398. <a href="https://arxiv.org/abs/2407.09398" target="_blank" rel="noopener">arxiv.org</a></li>
+        <li id="src-20">A. Aijaz, "Will there be a 7G?", arXiv:2609.01877, 2026. <a href="https://arxiv.org/abs/2609.01877" target="_blank" rel="noopener">arxiv.org</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <p class="foot-title">Up the Spectrum</p>
+      <p>Made by <strong>Abdalrahim Ali</strong>, Roll No. 2403081, KIIT University.</p>
+      <p>Activity 1: Evolution of Wireless Communication (1G to 7G). December 2026.</p>
+      <p class="foot-small">All drawings and interactive diagrams were made for this site. Facts and figures are taken from the sources listed above.</p>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
